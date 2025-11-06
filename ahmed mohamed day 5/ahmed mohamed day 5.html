@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Day 5 Lab Assignments</title>
+    <style>
+        header {
+            background: #007bff;
+            color: white;
+            padding: 20px;
+        }
+        
+        input:focus {
+            border: solid 1px blue;
+        }
+        
+        .invalid {
+            background-color: gray;
+        }
+        
+        .valid {
+            background-color: white;
+        }
+        
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+        
+        #gallery img {
+            width: 300px;
+            height: 200px;
+            opacity: 1;
+            transition: opacity 0.5s;
+        }
+        
+        #gallery img:hover {
+            opacity: 0.3;
+        }
+        
+        .star {
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            padding: 10px;
+            border: goldenrod;
+            border-style: solid;
+            border-right-width: 15px;
+            border-left-width: 15px;
+            border-right-style: solid;
+            border-left-style: solid;
+            border-right-color: goldenrod;
+            border-left-color: goldenrod;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Welcome to my Site</h1>
+    </header>
+
+    <form id="registrationForm">
+        <label>Full Name:</label>
+        <input type="text" id="fullName" placeholder="Enter your name" required>
+        <span class="error" id="nameError"></span>
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" id="email" required>
+        <br><br>
+
+        <label>City:</label>
+        <select id="city">
+            <option value="Cairo">Cairo</option>
+            <option value="Alexandria">Alexandria</option>
+            <option value="Assiut">Assiut</option>
+            <option value="Aswan">Aswan</option>
+        </select>
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" id="password" required>
+        <br><br>
+
+        <label>Repeat Password:</label>
+        <input type="password" id="confirmPassword" required>
+        <span class="error" id="passwordError"></span>
+        <br><br>
+
+        <input type="checkbox" id="terms"> I accept the terms and conditions
+        <br><br>
+
+        <button type="submit">Register</button>
+    </form>
+
+
+    <div id="gallery">
+        <img id="image" src="i.jpg" alt="Image">
+        <br>
+        <button onclick="prevImage()">Previous</button>
+        <button onclick="nextImage()">Next</button>
+    </div>
+
+
+    <img id="star" class="star" src="star.png">
+
+    <script>
+        document.getElementById("fullName").addEventListener("blur", function() {
+            let name = this.value.trim();
+            let errorText = document.getElementById("nameError");
+
+            if (name.length < 3) {
+                errorText.textContent = "Invalid name!";
+                this.focus();
+                this.select();
+            } else {
+                errorText.textContent = "";
+            }
+        });
+
+        document.getElementById("confirmPassword").addEventListener("blur", function() {
+            let password = document.getElementById("password").value;
+            let confirmPassword = this.value;
+            let errorText = document.getElementById("passwordError");
+
+            if (password !== confirmPassword) {
+                errorText.textContent = "Passwords do not match!";
+            } else {
+                errorText.textContent = "";
+            }
+        });
+
+        document.getElementById("registrationForm").addEventListener("submit", function(event) {
+            let fullName = document.getElementById("fullName").value.trim();
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (fullName.length < 3 || password !== confirmPassword) {
+                event.preventDefault();
+                alert("Please correct the errors before registering!");
+            }
+        });
+
+
+        let images = ["a.jpg", "b.jpg", "c.jpg", "d.jpg", "e.jpg", "f.jpg", "ل.jpg", "h.jpg", "i.jpg"];
+        let index = 0;
+
+        function nextImage() {
+            index = (index + 1) % images.length;
+            document.getElementById("image").src = images[index];
+        }
+
+        function prevImage() {
+            index = (index - 1 + images.length) % images.length;
+            document.getElementById("image").src = images[index];
+        }
+
+
+        let star = document.getElementById("star");
+        let clicked = false;
+
+        star.addEventListener("mouseover", function() {
+            if (!clicked) star.src = "star.png";
+        });
+
+        star.addEventListener("mouseout", function() {
+            if (!clicked) star.src = "star.png";
+        });
+
+        star.addEventListener("click", function() {
+            clicked = !clicked;
+            star.src = clicked ? "star3.jpg" : "star2.jpg";
+        });
+    </script>
+    <footer>
+        <p>© ahmed elshrief </p>
+    </footer>
+</body>
+
+</html>
